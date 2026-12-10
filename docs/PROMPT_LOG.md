@@ -76,3 +76,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 08 - 2026-12-10 12:45
+- Tool and model: Antigravity (Gemini)
+- Goal: Stage 6 — Student independently reproduces, debugs, and fixes the monthly expense calculation bug.
+- Prompt (exact): "开始 stage 6" (followed by student debugging with console.log and fixing getMonth() + 1)
+- What the agent did: Guided the student through reproducing the bug in calculateMonthlyExpenses without revealing the answer, and verified the student's fix.
+- Files changed: script.js
+- Result: Worked
+- What I checked or changed myself: Written by me - used console.log to inspect currentMonth in calculateMonthlyExpenses (script.js), found that getMonth() is 0-indexed (off by 1 month), and fixed it to now.getMonth() + 1.
+- Commit: STUDENT TO FILL IN
