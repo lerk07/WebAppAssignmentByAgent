@@ -46,3 +46,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 05 - 2026-12-10 12:04
+- Tool and model: Antigravity (Gemini)
+- Goal: Plan and build Feature 3 (Edit or Delete Expenses) from docs/SPEC.md.
+- Prompt (exact): "/plan Build feature 3 from @docs/SPEC.md" (followed by "build it")
+- What the agent did: Added inline editing (startEdit, saveEditedExpense, cancelEdit) and in-page delete confirmation (askDelete, deleteExpenseById, cancelDelete) in script.js, plus button and mobile edit layout styles in style.css.
+- Files changed: style.css, script.js
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

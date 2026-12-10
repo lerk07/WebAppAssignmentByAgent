@@ -1,4 +1,6 @@
 const STORAGE_KEY = "studentExpenses";
+let editingExpenseId = null;
+let confirmDeleteId = null;
 
 // Load saved expenses from localStorage.
 function loadExpenses() {
@@ -94,11 +96,60 @@ function sortExpensesByNewest(expenses) {
   });
 }
 
-// Create a single expense row element for the list.
-function createExpenseRow(expense) {
+// Build category options HTML with the current category selected.
+function buildCategoryOptions(selectedCategory) {
+  const categories = ["Food", "Transport", "Study", "Entertainment", "Other"];
+  let optionsHtml = "";
+  for (let i = 0; i < categories.length; i++) {
+    const selected = categories[i] === selectedCategory ? " selected" : "";
+    optionsHtml += '<option value="' + categories[i] + '"' + selected + '>' + categories[i] + '</option>';
+  }
+  return optionsHtml;
+}
+
+// Create an inline edit row for an expense.
+function createEditRow(expense) {
   const row = document.createElement("div");
   row.className = "expense-item";
+  row.innerHTML =
+    '<div class="edit-row">' +
+      '<div class="edit-fields">' +
+        '<input type="text" id="edit-title-' + expense.id + '" value="' + expense.title + '">' +
+        '<input type="number" id="edit-amount-' + expense.id + '" step="0.01" min="0" value="' + expense.amount + '">' +
+        '<select id="edit-category-' + expense.id + '">' + buildCategoryOptions(expense.category) + '</select>' +
+        '<input type="date" id="edit-date-' + expense.id + '" value="' + expense.date + '">' +
+      '</div>' +
+      '<p id="edit-error-' + expense.id + '" class="edit-error"></p>' +
+      '<div class="expense-actions">' +
+        '<button type="button" class="btn-small btn-save" onclick="saveEditedExpense(' + expense.id + ')">Save</button>' +
+        '<button type="button" class="btn-small" onclick="cancelEdit()">Cancel</button>' +
+      '</div>' +
+    '</div>';
+  return row;
+}
 
+// Create action buttons for a normal or confirm-delete expense row.
+function buildRowActions(expenseId) {
+  if (confirmDeleteId === expenseId) {
+    return (
+      '<button type="button" class="btn-small btn-danger" onclick="deleteExpenseById(' + expenseId + ')">Confirm Delete</button>' +
+      '<button type="button" class="btn-small" onclick="cancelDelete()">Cancel</button>'
+    );
+  }
+  return (
+    '<button type="button" class="btn-small" onclick="startEdit(' + expenseId + ')">Edit</button>' +
+    '<button type="button" class="btn-small btn-danger" onclick="askDelete(' + expenseId + ')">Delete</button>'
+  );
+}
+
+// Create a single expense row element for the list.
+function createExpenseRow(expense) {
+  if (editingExpenseId === expense.id) {
+    return createEditRow(expense);
+  }
+
+  const row = document.createElement("div");
+  row.className = "expense-item";
   const amountClass = expense.amount > 50 ? "expense-amount high-expense" : "expense-amount";
 
   row.innerHTML =
@@ -109,9 +160,75 @@ function createExpenseRow(expense) {
         '<span>' + formatDate(expense.date) + '</span>' +
       '</div>' +
     '</div>' +
-    '<div class="' + amountClass + '">' + formatMoney(expense.amount) + '</div>';
+    '<div class="expense-right">' +
+      '<div class="' + amountClass + '">' + formatMoney(expense.amount) + '</div>' +
+      '<div class="expense-actions">' + buildRowActions(expense.id) + '</div>' +
+    '</div>';
 
   return row;
+}
+
+// Switch a row into inline edit mode.
+function startEdit(expenseId) {
+  editingExpenseId = expenseId;
+  confirmDeleteId = null;
+  renderExpenses();
+}
+
+// Exit inline edit mode without saving.
+function cancelEdit() {
+  editingExpenseId = null;
+  renderExpenses();
+}
+
+// Validate and save changes from an inline edit row.
+function saveEditedExpense(expenseId) {
+  const title = document.getElementById("edit-title-" + expenseId).value.trim();
+  const amount = parseFloat(document.getElementById("edit-amount-" + expenseId).value);
+  const category = document.getElementById("edit-category-" + expenseId).value;
+  const dateValue = document.getElementById("edit-date-" + expenseId).value;
+
+  const errorMessage = validateExpense(title, amount, dateValue);
+  if (errorMessage) {
+    document.getElementById("edit-error-" + expenseId).textContent = errorMessage;
+    return;
+  }
+
+  const expenses = loadExpenses();
+  for (let i = 0; i < expenses.length; i++) {
+    if (expenses[i].id === expenseId) {
+      expenses[i].title = title;
+      expenses[i].amount = amount;
+      expenses[i].category = category;
+      expenses[i].date = dateValue;
+    }
+  }
+  saveExpenses(expenses);
+  editingExpenseId = null;
+  renderExpenses();
+}
+
+// Show in-page delete confirmation buttons for a row.
+function askDelete(expenseId) {
+  confirmDeleteId = expenseId;
+  editingExpenseId = null;
+  renderExpenses();
+}
+
+// Cancel delete confirmation.
+function cancelDelete() {
+  confirmDeleteId = null;
+  renderExpenses();
+}
+
+// Delete an expense by its id and refresh the list.
+function deleteExpenseById(expenseId) {
+  const expenses = loadExpenses().filter(function (item) {
+    return item.id !== expenseId;
+  });
+  saveExpenses(expenses);
+  confirmDeleteId = null;
+  renderExpenses();
 }
 
 // Render all saved expenses into the transaction list.
