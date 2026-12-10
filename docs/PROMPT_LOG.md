@@ -56,3 +56,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 06 - 2026-12-10 12:21
+- Tool and model: Antigravity (Gemini)
+- Goal: Plan and build Feature 4 (Monthly Expense Summary) and complete personal coding task (calculateTotalExpenses).
+- Prompt (exact): "/plan Build feature 4 from @docs/SPEC.md" (followed by student writing calculateTotalExpenses manually)
+- What the agent did: Added 3 summary cards in index.html, grid styles in style.css, and calculateMonthlyExpenses + renderSummary in script.js. Reviewed student's calculateTotalExpenses implementation and pointed out const vs let and variable scope.
+- Files changed: index.html, style.css, script.js
+- Result: Worked
+- What I checked or changed myself: Written by me - wrote calculateTotalExpenses(expenses) in script.js to loop through expenses and sum Number(expenses[i].amount); fixed const to let and moved totalAmount inside the function.
+- Commit: STUDENT TO FILL IN

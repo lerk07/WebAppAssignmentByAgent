@@ -88,6 +88,35 @@ body {
   font-size: 0.95rem;
 }
 
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
 .card {
   background-color: #ffffff;
   border-radius: 12px;
@@ -321,6 +350,10 @@ body {
 
   .main-content {
     padding: 16px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
   }
 
   .form-grid {

@@ -113,17 +113,17 @@ function createEditRow(expense) {
   row.className = "expense-item";
   row.innerHTML =
     '<div class="edit-row">' +
-      '<div class="edit-fields">' +
-        '<input type="text" id="edit-title-' + expense.id + '" value="' + expense.title + '">' +
-        '<input type="number" id="edit-amount-' + expense.id + '" step="0.01" min="0" value="' + expense.amount + '">' +
-        '<select id="edit-category-' + expense.id + '">' + buildCategoryOptions(expense.category) + '</select>' +
-        '<input type="date" id="edit-date-' + expense.id + '" value="' + expense.date + '">' +
-      '</div>' +
-      '<p id="edit-error-' + expense.id + '" class="edit-error"></p>' +
-      '<div class="expense-actions">' +
-        '<button type="button" class="btn-small btn-save" onclick="saveEditedExpense(' + expense.id + ')">Save</button>' +
-        '<button type="button" class="btn-small" onclick="cancelEdit()">Cancel</button>' +
-      '</div>' +
+    '<div class="edit-fields">' +
+    '<input type="text" id="edit-title-' + expense.id + '" value="' + expense.title + '">' +
+    '<input type="number" id="edit-amount-' + expense.id + '" step="0.01" min="0" value="' + expense.amount + '">' +
+    '<select id="edit-category-' + expense.id + '">' + buildCategoryOptions(expense.category) + '</select>' +
+    '<input type="date" id="edit-date-' + expense.id + '" value="' + expense.date + '">' +
+    '</div>' +
+    '<p id="edit-error-' + expense.id + '" class="edit-error"></p>' +
+    '<div class="expense-actions">' +
+    '<button type="button" class="btn-small btn-save" onclick="saveEditedExpense(' + expense.id + ')">Save</button>' +
+    '<button type="button" class="btn-small" onclick="cancelEdit()">Cancel</button>' +
+    '</div>' +
     '</div>';
   return row;
 }
@@ -154,15 +154,15 @@ function createExpenseRow(expense) {
 
   row.innerHTML =
     '<div class="expense-info">' +
-      '<span class="expense-title">' + expense.title + '</span>' +
-      '<div class="expense-meta">' +
-        '<span class="category-badge">' + expense.category + '</span>' +
-        '<span>' + formatDate(expense.date) + '</span>' +
-      '</div>' +
+    '<span class="expense-title">' + expense.title + '</span>' +
+    '<div class="expense-meta">' +
+    '<span class="category-badge">' + expense.category + '</span>' +
+    '<span>' + formatDate(expense.date) + '</span>' +
+    '</div>' +
     '</div>' +
     '<div class="expense-right">' +
-      '<div class="' + amountClass + '">' + formatMoney(expense.amount) + '</div>' +
-      '<div class="expense-actions">' + buildRowActions(expense.id) + '</div>' +
+    '<div class="' + amountClass + '">' + formatMoney(expense.amount) + '</div>' +
+    '<div class="expense-actions">' + buildRowActions(expense.id) + '</div>' +
     '</div>';
 
   return row;
@@ -231,8 +231,49 @@ function deleteExpenseById(expenseId) {
   renderExpenses();
 }
 
+
+// Calculate the total amount of all expenses (Student Task).
+
+function calculateTotalExpenses(expenses) {
+  // TODO: Write a loop to add up expense.amount for every item in expenses.
+  let totalAmount = 0;
+
+  for (let i = 0; i < expenses.length; i++) {
+    totalAmount = totalAmount + Number(expenses[i].amount);
+  }
+  return totalAmount;
+}
+
+// Calculate the total amount of expenses for the current month.
+function calculateMonthlyExpenses(expenses) {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth() + 1;
+  let monthlyTotal = 0;
+
+  for (let i = 0; i < expenses.length; i++) {
+    const parts = expenses[i].date.split("-");
+    if (Number(parts[0]) === currentYear && Number(parts[1]) === currentMonth) {
+      monthlyTotal += Number(expenses[i].amount);
+    }
+  }
+  return monthlyTotal;
+}
+
+// Update the three dashboard summary cards.
+function renderSummary() {
+  const expenses = loadExpenses();
+  const totalAmount = calculateTotalExpenses(expenses);
+  const monthlyAmount = calculateMonthlyExpenses(expenses);
+
+  document.getElementById("total-expenses").textContent = formatMoney(totalAmount);
+  document.getElementById("monthly-expenses").textContent = formatMoney(monthlyAmount);
+  document.getElementById("total-count").textContent = expenses.length;
+}
+
 // Render all saved expenses into the transaction list.
 function renderExpenses() {
+  renderSummary();
   const listContainer = document.getElementById("expense-list");
   listContainer.innerHTML = "";
 
