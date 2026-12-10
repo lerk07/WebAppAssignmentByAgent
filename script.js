@@ -81,6 +81,53 @@ function handleAddExpense(event) {
   showFormMessage("Added: " + title + " (" + formatMoney(amount) + ")", false);
   titleInput.value = "";
   amountInput.value = "";
+  renderExpenses();
+}
+
+// Sort expenses so the newest date appears first.
+function sortExpensesByNewest(expenses) {
+  return expenses.slice().sort(function (a, b) {
+    if (b.date !== a.date) {
+      return b.date.localeCompare(a.date);
+    }
+    return b.id - a.id;
+  });
+}
+
+// Create a single expense row element for the list.
+function createExpenseRow(expense) {
+  const row = document.createElement("div");
+  row.className = "expense-item";
+
+  const amountClass = expense.amount > 50 ? "expense-amount high-expense" : "expense-amount";
+
+  row.innerHTML =
+    '<div class="expense-info">' +
+      '<span class="expense-title">' + expense.title + '</span>' +
+      '<div class="expense-meta">' +
+        '<span class="category-badge">' + expense.category + '</span>' +
+        '<span>' + formatDate(expense.date) + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="' + amountClass + '">' + formatMoney(expense.amount) + '</div>';
+
+  return row;
+}
+
+// Render all saved expenses into the transaction list.
+function renderExpenses() {
+  const listContainer = document.getElementById("expense-list");
+  listContainer.innerHTML = "";
+
+  const expenses = sortExpensesByNewest(loadExpenses());
+  if (expenses.length === 0) {
+    listContainer.innerHTML = '<p class="empty-message">No expenses recorded yet.</p>';
+    return;
+  }
+
+  for (let i = 0; i < expenses.length; i++) {
+    listContainer.appendChild(createExpenseRow(expenses[i]));
+  }
 }
 
 // Set today's date as the default value in the date input.
@@ -93,6 +140,7 @@ function setDefaultDate() {
 // Initialize the app when the page loads.
 function initApp() {
   setDefaultDate();
+  renderExpenses();
   const form = document.getElementById("expense-form");
   form.addEventListener("submit", handleAddExpense);
 }

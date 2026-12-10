@@ -36,3 +36,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 04 - 2026-12-10 11:59
+- Tool and model: Antigravity (Gemini)
+- Goal: Plan and build Feature 2 (View Expense Records) from docs/SPEC.md.
+- Prompt (exact): "/plan Build feature 2 from @docs/SPEC.md" (followed by "build it")
+- What the agent did: Added Recent Transactions section in index.html, styled expense rows and high-expense red highlight (> RM 50.00) in style.css, and added sortExpensesByNewest, createExpenseRow, and renderExpenses in script.js.
+- Files changed: index.html, style.css, script.js
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

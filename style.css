@@ -168,6 +168,69 @@ body {
   background-color: #2563eb;
 }
 
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  gap: 12px;
+}
+
+.expense-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expense-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.expense-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.category-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.expense-amount.high-expense {
+  color: #dc2626;
+}
+
+.empty-message {
+  color: #64748b;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.95rem;
+}
+
 @media (max-width: 768px) {
   .dashboard {
     flex-direction: column;
