@@ -5,3 +5,34 @@ Student: <name> | Student ID: <id> | Main tool: Antigravity
 The log-prompt skill adds an entry after every task. Check each entry, then fill in the two STUDENT lines yourself.
 
 <!-- Entries start below this line -->
+
+
+## Entry 01 - 2026-12-10 11:06
+- Tool and model: Antigravity (Gemini)
+- Goal: Create docs/SPEC.md with 5 core features and test checks.
+- Prompt (exact): "开始stage 2"
+- What the agent did: Asked 5 questions one by one to clarify the expense tracker requirements and wrote docs/SPEC.md with 5 features and 2 Check statements each.
+- Files changed: docs/SPEC.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 02 - 2026-12-10 11:24
+- Tool and model: Antigravity (Gemini)
+- Goal: Configure AGENTS.md with project info and personal rule.
+- Prompt (exact): "- Use red for high expenses (above RM 50.00) or clear error messages.我加了这一个"
+- What the agent did: Updated the project name in AGENTS.md and verified the personal rule written by the student.
+- Files changed: AGENTS.md
+- Result: Worked
+- What I checked or changed myself: Written by me - added personal rule in AGENTS.md: "- Use red for high expenses (above RM 50.00) or clear error messages."
+- Commit: STUDENT TO FILL IN
+
+## Entry 03 - 2026-12-10 11:42
+- Tool and model: Antigravity (Gemini)
+- Goal: Plan and build Feature 1 (Add Expense) from docs/SPEC.md.
+- Prompt (exact): "/plan Build feature 1 from @docs/SPEC.md" (followed by "build it")
+- What the agent did: Created index.html, style.css, and script.js with a responsive dashboard layout, Add Expense form, input validation with red error messages, and localStorage persistence under studentExpenses.
+- Files changed: index.html, style.css, script.js
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
