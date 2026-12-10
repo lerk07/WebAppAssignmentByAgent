@@ -356,8 +356,33 @@ function setDefaultDate() {
   dateInput.value = today;
 }
 
+// Display today's date as DD/MM/YYYY in the dashboard header.
+function displayCurrentDate() {
+  const dateElement = document.getElementById("current-date");
+  if (!dateElement) {
+    return;
+  }
+  const todayIso = new Date().toISOString().split("T")[0];
+  dateElement.textContent = formatDate(todayIso);
+}
+
+// Highlight the clicked sidebar navigation link.
+function setupNavigation() {
+  const navLinks = document.querySelectorAll(".nav-link");
+  for (let i = 0; i < navLinks.length; i++) {
+    navLinks[i].addEventListener("click", function () {
+      for (let j = 0; j < navLinks.length; j++) {
+        navLinks[j].classList.remove("active");
+      }
+      this.classList.add("active");
+    });
+  }
+}
+
 // Initialize the app when the page loads.
 function initApp() {
+  displayCurrentDate();
+  setupNavigation();
   setDefaultDate();
   renderExpenses();
   const form = document.getElementById("expense-form");

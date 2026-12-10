@@ -10,40 +10,82 @@
   <div class="dashboard">
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-icon">RM</span>
-        <span class="brand-name">ExpenseTracker</span>
+        <span class="brand-icon" aria-hidden="true">RM</span>
+        <div class="brand-text">
+          <span class="brand-name">ExpenseTracker</span>
+          <span class="brand-tagline">Student Finance</span>
+        </div>
       </div>
-      <nav class="nav-menu">
-        <a href="#overview" class="nav-link active">Dashboard</a>
-        <a href="#add-expense" class="nav-link">Add Expense</a>
-        <a href="#categories" class="nav-link">Categories</a>
-        <a href="#transactions" class="nav-link">Transactions</a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#overview" class="nav-link active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#transactions" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <circle cx="4" cy="6" r="1"></circle>
+            <circle cx="4" cy="12" r="1"></circle>
+            <circle cx="4" cy="18" r="1"></circle>
+          </svg>
+          <span>Transactions</span>
+        </a>
+        <a href="#categories" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          </svg>
+          <span>Categories</span>
+        </a>
+        <a href="#add-expense" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </a>
       </nav>
     </aside>
 
     <main class="main-content">
       <header class="top-header" id="overview">
-        <h1>Student Expense Tracker</h1>
-        <p class="subtitle">Track your daily spending in RM</p>
+        <div>
+          <h1>Welcome back, Student</h1>
+          <p class="subtitle">Today is <span id="current-date">--/--/----</span> &middot; Track your daily spending in RM</p>
+        </div>
+        <a href="#add-expense" class="btn-primary header-cta">+ Add Expense</a>
       </header>
 
       <section class="summary-grid" aria-label="Expense Summary">
         <div class="summary-card">
           <span class="summary-label">Total Expenses</span>
           <strong id="total-expenses" class="summary-value">RM 0.00</strong>
+          <span class="summary-hint">All-time recorded</span>
         </div>
-        <div class="summary-card">
+        <div class="summary-card accent-card">
           <span class="summary-label">This Month's Expenses</span>
           <strong id="monthly-expenses" class="summary-value">RM 0.00</strong>
+          <span class="summary-hint">Current month total</span>
         </div>
         <div class="summary-card">
           <span class="summary-label">Total Transactions</span>
           <strong id="total-count" class="summary-value">0</strong>
+          <span class="summary-hint">Saved entries</span>
         </div>
       </section>
 
       <section class="card" id="add-expense">
-        <h2>Add Expense</h2>
+        <div class="card-header">
+          <h2>Add Expense</h2>
+          <span class="card-note">High expenses (&gt; RM 50.00) are highlighted</span>
+        </div>
         <form id="expense-form" novalidate>
           <div class="form-grid">
             <div class="form-group">
@@ -81,13 +123,16 @@
       <section class="card" id="categories">
         <div class="card-header">
           <h2>Category Breakdown</h2>
-          <button type="button" id="filter-all-btn" class="btn-small" onclick="selectCategory('All')">All</button>
+          <button type="button" id="filter-all-btn" class="btn-small" onclick="selectCategory('All')">Show All</button>
         </div>
         <div id="category-breakdown" class="category-grid"></div>
       </section>
 
       <section class="card" id="transactions">
-        <h2>Recent Transactions</h2>
+        <div class="card-header">
+          <h2>Recent Transactions</h2>
+          <span class="card-note">Sorted by newest date</span>
+        </div>
         <div id="expense-list" class="expense-list"></div>
       </section>
     </main>
