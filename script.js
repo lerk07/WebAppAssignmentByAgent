@@ -1,6 +1,8 @@
 const STORAGE_KEY = "studentExpenses";
+const CATEGORIES = ["Food", "Transport", "Study", "Entertainment", "Other"];
 let editingExpenseId = null;
 let confirmDeleteId = null;
+let selectedCategory = "All";
 
 // Load saved expenses from localStorage.
 function loadExpenses() {
@@ -271,13 +273,72 @@ function renderSummary() {
   document.getElementById("total-count").textContent = expenses.length;
 }
 
+// Calculate total spending for each category.
+function calculateCategoryTotals(expenses) {
+  const totals = {};
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    totals[CATEGORIES[i]] = 0;
+  }
+  for (let i = 0; i < expenses.length; i++) {
+    const cat = expenses[i].category;
+    if (totals[cat] !== undefined) {
+      totals[cat] += Number(expenses[i].amount);
+    }
+  }
+  return totals;
+}
+
+// Switch the active category filter and re-render the list.
+function selectCategory(category) {
+  if (selectedCategory === category && category !== "All") {
+    selectedCategory = "All";
+  } else {
+    selectedCategory = category;
+  }
+  renderExpenses();
+}
+
+// Render the category breakdown cards with totals and percentage bars.
+function renderCategoryBreakdown() {
+  const container = document.getElementById("category-breakdown");
+  const expenses = loadExpenses();
+  const grandTotal = calculateTotalExpenses(expenses);
+  const categoryTotals = calculateCategoryTotals(expenses);
+  container.innerHTML = "";
+
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    const cat = CATEGORIES[i];
+    const amount = categoryTotals[cat];
+    const percent = grandTotal > 0 ? Math.round((amount / grandTotal) * 100) : 0;
+    const activeClass = selectedCategory === cat ? "category-card active" : "category-card";
+
+    const card = document.createElement("div");
+    card.className = activeClass;
+    card.onclick = function () { selectCategory(cat); };
+    card.innerHTML =
+      '<div class="category-top">' +
+        '<span>' + cat + '</span>' +
+        '<span>' + formatMoney(amount) + ' (' + percent + '%)</span>' +
+      '</div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width: ' + percent + '%"></div></div>';
+    container.appendChild(card);
+  }
+}
+
 // Render all saved expenses into the transaction list.
 function renderExpenses() {
   renderSummary();
+  renderCategoryBreakdown();
   const listContainer = document.getElementById("expense-list");
   listContainer.innerHTML = "";
 
-  const expenses = sortExpensesByNewest(loadExpenses());
+  let expenses = sortExpensesByNewest(loadExpenses());
+  if (selectedCategory !== "All") {
+    expenses = expenses.filter(function (item) {
+      return item.category === selectedCategory;
+    });
+  }
+
   if (expenses.length === 0) {
     listContainer.innerHTML = '<p class="empty-message">No expenses recorded yet.</p>';
     return;

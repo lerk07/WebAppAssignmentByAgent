@@ -66,3 +66,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: Written by me - wrote calculateTotalExpenses(expenses) in script.js to loop through expenses and sum Number(expenses[i].amount); fixed const to let and moved totalAmount inside the function.
 - Commit: STUDENT TO FILL IN
+
+## Entry 07 - 2026-12-10 12:25
+- Tool and model: Antigravity (Gemini)
+- Goal: Plan and build Feature 5 (Category-Based Expense Analysis) from docs/SPEC.md.
+- Prompt (exact): "/plan Build feature 5 from @docs/SPEC.md" (followed by "build it")
+- What the agent did: Added Category Breakdown section and All filter button in index.html, added category card and progress bar styles in style.css, and added calculateCategoryTotals, selectCategory, renderCategoryBreakdown, and category filtering in renderExpenses in script.js.
+- Files changed: index.html, style.css, script.js
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
