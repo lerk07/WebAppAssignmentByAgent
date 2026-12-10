@@ -86,3 +86,13 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - Result: Worked
 - What I checked or changed myself: Written by me - used console.log to inspect currentMonth in calculateMonthlyExpenses (script.js), found that getMonth() is 0-indexed (off by 1 month), and fixed it to now.getMonth() + 1.
 - Commit: STUDENT TO FILL IN
+
+## Entry 09 - 2026-12-10 12:47
+- Tool and model: Antigravity (Gemini)
+- Goal: Stage 7 — Create docs/TESTS.md and generate docs/git-log.txt from real Git history.
+- Prompt (exact): "开始 stage 7"
+- What the agent did: Created docs/TESTS.md with 11 test cases covering all 5 features, validation, persistence, bug fix, and 375px responsiveness, and generated docs/git-log.txt from git log --oneline (7 real commits).
+- Files changed: docs/TESTS.md, docs/git-log.txt, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
